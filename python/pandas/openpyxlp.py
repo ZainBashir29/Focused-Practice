@@ -6,8 +6,8 @@ def format_worksheet(workbook_path, sheet_name, output_path):
 
         sheet = workbook[sheet_name]
 
-        if not any(cell.value is not None for row in sheet.iter_rows() for cell in row):
-            print("Worksheet is empty.")
+        if not any(cell.value is not None for row in sheet.iter_rows(min_row=2) for cell in row):
+            print("Worksheet contains no records.")
             return None
 
         bold_font = openpyxl.styles.Font(bold=True)
